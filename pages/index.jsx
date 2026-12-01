@@ -162,7 +162,7 @@ function MangaCard({ manga, onGenre }) {
 
   return (
     <article className="group">
-      <div className="relative isolate aspect-[3/4] overflow-hidden rounded-2xl bg-raised shadow-lg shadow-black/40 ring-1 ring-white/10 transition duration-300 group-hover:ring-brand/60 motion-safe:group-hover:-translate-y-1">
+      <div className="relative isolate aspect-[3/4.1] overflow-hidden rounded-2xl bg-raised shadow-lg shadow-black/40 ring-1 ring-white/10 transition duration-300 group-hover:ring-brand/60 motion-safe:group-hover:-translate-y-1">
         <Link href={href} aria-label={'قراءة ' + manga.title} className="absolute inset-0 block focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand">
           <img src={manga.cover} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
         </Link>
