@@ -164,12 +164,12 @@ function MangaCard({ manga, onGenre }) {
         <Link href={href} aria-label={'قراءة ' + manga.title} className="absolute inset-0 block focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand">
           <img src={manga.cover} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
         </Link>
-        {/* <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/80 to-transparent" /> */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/80 to-transparent" />
         <RatingBadge rating={manga.rating} className="pointer-events-none absolute start-2 top-2" />
         {manga.chapters != null && <span className="pointer-events-none absolute start-2 bottom-2 inline-flex items-center gap-1 text-xs font-semibold text-white"><Layers3 size={13} />{manga.chapters} فصل</span>}
-        <button type="button" aria-label="نبذة عن القصة" aria-expanded={showStory} aria-controls={'story-' + manga.id} onClick={() => setShowStory(!showStory)} className={'absolute end-2 top-2 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-black/65 text-white backdrop-blur transition-colors hover:bg-black/85 ' + focusRing}>
+        {/* <button type="button" aria-label="نبذة عن القصة" aria-expanded={showStory} aria-controls={'story-' + manga.id} onClick={() => setShowStory(!showStory)} className={'absolute end-2 top-2 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-black/65 text-white backdrop-blur transition-colors hover:bg-black/85 ' + focusRing}>
           {showStory ? <X size={17} /> : <CircleHelp size={17} />}
-        </button>
+        </button> */}
         <Link href={href} tabIndex={showStory ? 0 : -1} id={'story-' + manga.id} className={'absolute inset-0 z-[5] flex flex-col justify-end gap-2 bg-linear-to-t from-ink via-ink/95 to-ink/75 p-4 pt-14 text-sm transition-[translate,opacity] duration-300 motion-reduce:transition-none ' + (showStory ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0 [@media(hover:hover)]:group-hover:pointer-events-auto [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100')}>
           <p className="font-display font-black text-brand">نبذة عن القصة</p>
           <p dir="auto" className="min-h-0 overflow-y-auto text-start leading-6 whitespace-pre-line break-words text-zinc-200">{manga.story || 'لا توجد نبذة متاحة.'}</p>
