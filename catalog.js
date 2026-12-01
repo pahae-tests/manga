@@ -13,6 +13,17 @@ function parseGenres(info) {
     .filter((value) => value && !seen.has(value) && seen.add(value))
 }
 
+// "JJ-MM-AAAA" -> timestamp (ou null si invalide)
+function parseDate(value) {
+  if (typeof value !== 'string') return null
+  const match = value.trim().match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/)
+  if (!match) return null
+  const [, day, month, year] = match.map(Number)
+  const time = Date.UTC(year, month - 1, day)
+  const check = new Date(time)
+  return check.getUTCDate() === day && check.getUTCMonth() === month - 1 ? time : null
+}
+
 async function readManga(directory) {
   const folder = path.join(publicDirectory, directory)
   const entries = await readdir(folder, { withFileTypes: true })
@@ -27,6 +38,7 @@ async function readManga(directory) {
 
   const rating = Number(info.rating)
   const chapters = Number(info.chapters ?? info.chapterCount)
+  const dateValue = parseDate(info.date)
   const asset = (name) => '/' + [directory, name].map(encodeURIComponent).join('/')
   const pages = names
     .filter((name) => name !== 'cover.png' && imageExtension.test(name))
@@ -43,6 +55,8 @@ async function readManga(directory) {
       : null,
     genres: parseGenres(info),
     story: typeof info.story === 'string' ? info.story.trim() : '',
+    date: dateValue != null ? info.date.trim() : null,
+    dateValue,
     cover: asset('cover.png'),
     pages,
   }
