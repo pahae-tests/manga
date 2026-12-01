@@ -53,7 +53,7 @@ function Header({ onSearch }) {
         </Link>
         <nav aria-label="التنقل" className="hidden items-center gap-1 md:flex">
           <a href="#featured" className={link}>المميّزة</a>
-          <a href="#top" className={link}>الأعلى تقييماً</a>
+          {/* <a href="#top" className={link}>الأعلى تقييماً</a> */}
           <a href="#catalog" className={link}>المكتبة</a>
         </nav>
         <button type="button" onClick={onSearch} className={'ms-auto inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-white/8 px-4 text-sm font-medium text-zinc-200 ring-1 ring-white/10 transition-colors hover:bg-white/14 ' + focusRing}>
@@ -222,7 +222,7 @@ export default function Home({ mangas }) {
       <Header onSearch={openSearch} />
       <main>
         <Hero items={featured} />
-        {top.length >= 3 && <TopRow items={top} />}
+        { /* {top.length >= 3 && <TopRow items={top} />} */ }
         <section id="catalog" aria-labelledby="catalog-title" className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-12 pb-16 sm:px-8">
           <SectionTitle id="catalog-title" title="المكتبة" aside={<span aria-live="polite" className="shrink-0 text-sm text-zinc-400">{results.length} عمل</span>} />
           <div className="mb-4 flex flex-col gap-3 sm:flex-row">
