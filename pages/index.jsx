@@ -1,12 +1,14 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { useMemo, useRef, useState } from 'react'
-import { ArrowDownWideNarrow, BookOpen, ChevronDown, CircleHelp, Layers3, Library, Play, Search, Star, X } from 'lucide-react'
+import { ArrowDownWideNarrow, BookOpen, CalendarDays, ChevronDown, CircleHelp, Layers3, Library, Play, Search, Star, X } from 'lucide-react'
 import { getCatalog } from '../catalog'
 
 const titleOrder = (first, second) => first.title.localeCompare(second.title, 'ar')
 const byRating = (first, second) => (second.rating ?? -1) - (first.rating ?? -1) || titleOrder(first, second)
+const byDate = (first, second) => (second.dateValue ?? 0) - (first.dateValue ?? 0) || titleOrder(first, second)
 const sorts = {
+  date: byDate,
   title: titleOrder,
   rating: byRating,
   chapters: (first, second) => (second.chapters ?? -1) - (first.chapters ?? -1) || titleOrder(first, second),
@@ -178,6 +180,7 @@ function MangaCard({ manga, onGenre }) {
       </div>
       <div className="px-0.5 pt-3">
         <Link href={href} dir="auto" className={'block truncate text-start font-bold transition-colors hover:text-brand ' + focusRing}>{manga.title}</Link>
+        {manga.date && <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-400"><CalendarDays size={13} /><bdi>{manga.date}</bdi></p>}
         <Genres genres={manga.genres} limit={2} onPick={onGenre} className="mt-2" />
       </div>
     </article>
@@ -186,7 +189,7 @@ function MangaCard({ manga, onGenre }) {
 
 export default function Home({ mangas }) {
   const [query, setQuery] = useState('')
-  const [sort, setSort] = useState('title')
+  const [sort, setSort] = useState('date')
   const [genre, setGenre] = useState(null)
   const searchRef = useRef(null)
   const term = normalize(query)
@@ -233,6 +236,7 @@ export default function Home({ mangas }) {
             <label className="relative flex min-h-12 items-center rounded-xl bg-panel ring-1 ring-white/10 focus-within:ring-2 focus-within:ring-brand sm:w-56">
               <ArrowDownWideNarrow size={18} className="pointer-events-none absolute start-4 text-brand" />
               <select aria-label="ترتيب الأعمال" value={sort} onChange={(event) => setSort(event.target.value)} className="absolute inset-0 w-full cursor-pointer appearance-none rounded-xl bg-transparent ps-12 pe-9 outline-none [&_option]:bg-panel">
+                <option value="date">الأحدث</option>
                 <option value="title">حسب العنوان</option>
                 <option value="rating">الأعلى تقييماً</option>
                 <option value="chapters">الأكثر فصولاً</option>
