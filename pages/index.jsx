@@ -165,7 +165,7 @@ function MangaCard({ manga, onGenre }) {
           <img src={manga.cover} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
         </Link>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/80 to-transparent" />
-        <RatingBadge rating={manga.rating} className="pointer-events-none absolute start-2 top-2" />
+        <RatingBadge rating={manga.rating} className="pointer-events-none absolute end-2 top-2" />
         {manga.chapters != null && <span className="pointer-events-none absolute start-2 bottom-2 inline-flex items-center gap-1 text-xs font-semibold text-white"><Layers3 size={13} />{manga.chapters} فصل</span>}
         {/* <button type="button" aria-label="نبذة عن القصة" aria-expanded={showStory} aria-controls={'story-' + manga.id} onClick={() => setShowStory(!showStory)} className={'absolute end-2 top-2 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-black/65 text-white backdrop-blur transition-colors hover:bg-black/85 ' + focusRing}>
           {showStory ? <X size={17} /> : <CircleHelp size={17} />}
